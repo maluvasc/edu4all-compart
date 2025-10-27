@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edu4all - Mockup Interativo v2</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    .page-background {
+      background-color: #f0f4f8;
+    }
+
+    /* Custom scrollbar */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #e0e7ff;
+      border-radius: 10px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #52c5ba;
+      border-radius: 10px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #43a095;
+    }
+
+    /* Estilização para o toggle switch */
+    .toggle-checkbox:checked {
+      right: 0;
+      border-color: #52c5ba;
+    }
+
+    .toggle-checkbox:checked+.toggle-label {
+      background-color: #52c5ba;
+    }
+  </style>
+</head>
+
+<body class="page-background flex items-center justify-center min-h-screen p-4">
+
+  <!-- Container do celular -->
+  <div class="w-[393px] h-[852px] bg-white rounded-[40px] shadow-2xl overflow-hidden border-8 border-gray-800 flex flex-col">
+
+    <!-- Tela de Configurações (Inicial) -->
+    <div id="settings-screen" class="flex flex-col h-full">
+      <!-- Cabeçalho -->
+      <header class="bg-[#52c5ba] text-white p-4 flex justify-between items-center w-full flex-shrink-0">
+        <h1 class="text-xl font-bold">Edu4all</h1>
+        <div class="flex items-center space-x-4">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52c5ba" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </div>
+        </div>
+      </header>
+
+      <!-- Conteúdo Principal -->
+      <main class="flex-grow p-6 bg-[#f0f9f8]">
+        <h2 class="text-3xl font-bold text-gray-800 mb-6">Configurações</h2>
+        <div class="space-y-4">
+          <button class="w-full text-left p-4 bg-[#c8eeea] rounded-xl shadow-sm hover:bg-[#b0e4df] transition-all">
+            <h3 class="font-bold text-gray-700">Transparência de Dados</h3>
+            <p class="text-sm text-gray-600">Como cuidamos das suas informações</p>
+          </button>
+          <!-- Botão que navega para a outra tela -->
+          <button id="sharing-control-button" class="w-full text-left p-4 bg-[#c8eeea] rounded-xl shadow-sm hover:bg-[#b0e4df] transition-all">
+            <h3 class="font-bold text-gray-700">Controle de Compartilhamento</h3>
+            <p class="text-sm text-gray-600">Configure os dados que você gostaria de compartilhar com nosso aplicativo</p>
+          </button>
+          <button class="w-full text-left p-4 bg-[#c8eeea] rounded-xl shadow-sm hover:bg-[#b0e4df] transition-all">
+            <h3 class="font-bold text-gray-700">Mudar meus Dados</h3>
+            <p class="text-sm text-gray-600">Mude sua senha ou email...</p>
+          </button>
+          <button class="w-full text-left p-4 bg-[#c8eeea] rounded-xl shadow-sm hover:bg-[#b0e4df] transition-all">
+            <h3 class="font-bold text-gray-700">Configurações da Interface</h3>
+            <p class="text-sm text-gray-600">Personalize a interface da melhor forma para você</p>
+          </button>
+          <button class="w-full text-left p-4 bg-[#c8eeea] rounded-xl shadow-sm hover:bg-[#b0e4df] transition-all">
+            <h3 class="font-bold text-gray-700">Política de Privacidade Reduzida</h3>
+            <p class="text-sm text-gray-600">Política de privacidade reduzida...</p>
+          </button>
+        </div>
+      </main>
+
+      <!-- Rodapé -->
+      <footer class="bg-white border-t border-gray-200 p-2 flex justify-around items-center w-full flex-shrink-0">
+        <a href="#" class="flex flex-col items-center text-[#52c5ba] w-1/3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg><span class="text-xs font-medium">Home</span></a>
+        <a href="#" class="flex flex-col items-center text-gray-500 w-1/3 hover:text-[#52c5ba]"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg><span class="text-xs">Procurar</span></a>
+        <a href="#" class="flex flex-col items-center text-gray-500 w-1/3 hover:text-[#52c5ba]"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg><span class="text-xs">Todos os Jogos</span></a>
+      </footer>
+    </div>
+
+    <!-- Tela de Controle de Compartilhamento (Oculta) -->
+    <div id="sharing-screen" class="hidden flex-col h-full bg-white">
+      <!-- Cabeçalho -->
+      <header class="bg-[#52c5ba] text-white p-4 flex justify-between items-center w-full flex-shrink-0">
+        <h1 class="text-xl font-bold">Edu4all</h1>
+        <div class="flex items-center space-x-4">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52c5ba" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </div>
+        </div>
+      </header>
+
+      <!-- Conteúdo com scroll -->
+      <main class="flex-grow overflow-y-auto custom-scrollbar bg-[#f8fbfb]">
+        <div class="p-4 text-gray-800">
+          <button id="back-button" class="text-gray-600 mb-4 flex items-center font-semibold hover:text-gray-900">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            Voltar
+          </button>
+          <h2 class="text-2xl font-bold">Controle de Compartilhamento</h2>
+          <p class="text-sm text-gray-600 mt-2 mb-4 border-b-2 border-gray-300 pb-4">Configure os dados que você gostaria de compartilhar com nosso aplicativo.</p>
+
+          <!-- Seção: Aviso inicial aos pais -->
+          <div class="mb-6">
+            <h3 class="text-lg font-semibold mb-2">Aviso inicial aos pais</h3>
+            <p class="text-xs text-gray-500 mb-4">Os seguintes dados estão sendo compartilhados por padrão para maior segurança e acompanhamento parental do seu filho na plataforma.</p>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between"><span class="text-sm">Tempo de sessão</span>
+                <div class="relative"><input type="checkbox" class="absolute block w-5 h-5 rounded-full bg-white border-2 appearance-none cursor-pointer toggle-checkbox" checked /><label class="block overflow-hidden h-5 rounded-full bg-gray-300 cursor-pointer w-10 toggle-label"></label></div>
+              </div>
+              <div class="flex items-center justify-between"><span class="text-sm">Modo protegido para crianças</span>
+                <div class="relative"><input type="checkbox" class="absolute block w-5 h-5 rounded-full bg-white border-2 appearance-none cursor-pointer toggle-checkbox" checked /><label class="block overflow-hidden h-5 rounded-full bg-gray-300 cursor-pointer w-10 toggle-label"></label></div>
+              </div>
+              <div class="flex items-center justify-between"><span class="text-sm">Progresso de aprendizagem</span>
+                <div class="relative"><input type="checkbox" class="absolute block w-5 h-5 rounded-full bg-white border-2 appearance-none cursor-pointer toggle-checkbox" /><label class="block overflow-hidden h-5 rounded-full bg-gray-300 cursor-pointer w-10 toggle-label"></label></div>
+              </div>
+              <div class="flex items-center justify-between"><span class="text-sm">Acertos em atividades</span>
+                <div class="relative"><input type="checkbox" class="absolute block w-5 h-5 rounded-full bg-white border-2 appearance-none cursor-pointer toggle-checkbox" /><label class="block overflow-hidden h-5 rounded-full bg-gray-300 cursor-pointer w-10 toggle-label"></label></div>
+              </div>
+              <div class="flex items-center justify-between"><span class="text-sm">Tempo de jogo</span>
+                <div class="relative"><input type="checkbox" class="absolute block w-5 h-5 rounded-full bg-white border-2 appearance-none cursor-pointer toggle-checkbox" /><label class="block overflow-hidden h-5 rounded-full bg-gray-300 cursor-pointer w-10 toggle-label"></label></div>
+              </div>
+            </div>
+            <div class="mt-4 p-3 bg-[#c8eeea] rounded-lg text-xs text-gray-700 space-y-1">
+              <h4 class="font-bold">Por que coletamos?</h4>
+              <p><strong>Tempo de sessão:</strong> Limita quanto tempo o app pode ficar aberto sem supervisão.</p>
+              <p><strong>Modo protegido para crianças:</strong> Oculta seções e partes do app que exigem autorização dos responsáveis.</p>
+              <p><strong>Acertos em Atividades:</strong> Monitora o progresso da criança para adaptar novas lições ao seu ritmo e possibilita acompanhamento parental.</p>
+              <p><strong>Progresso de aprendizagem:</strong> Salva o que seu filho já aprendeu para mostrar o progresso.</p>
+              <p><strong>Tempo de jogo:</strong> Limita quanto tempo seu filho passa em cada jogo educativo.</p>
+            </div>
+          </div>
+
+          <!-- Seções Adicionais -->
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-lg font-semibold mb-2">Conta e Aprendizado</h3>
+              <div class="space-y-3">
+                <div class="flex items-center justify-between"><span class="text-sm">Desafios e Metas</span>
+                  <div class="relative"><input type="checkbox" class="absolute block w-5 h-5 rounded-full bg-white border-2 appearance-none cursor-pointer toggle-checkbox" checked /><label class="block overflow-hidden h-5 rounded-full bg-gray-300 cursor-pointer w-10 toggle-label"></label></div>
+                </div>
+                <div class="flex items-center justify-between"><span class="text-sm">Histórico de Login</span>
+                  <div class="relative"><input type="checkbox" class="absolute block w-5 h-5 rounded-full bg-white border-2 appearance-none cursor-pointer toggle-checkbox" /><label class="block overflow-hidden h-5 rounded-full bg-gray-300 cursor-pointer w-10 toggle-label"></label></div>
+                </div>
+              </div>
+              <div class="mt-4 p-3 bg-[#c8eeea] rounded-lg text-xs text-gray-700 space-y-1">
+                <h4 class="font-bold">Por que coletamos?</h4>
+                <p><strong>Desafios e Metas:</strong> Cria metas personalizadas para manter o ritmo de aprendizagem.</p>
+                <p><strong>Histórico de Login:</strong> Registra quando e onde seu filho acessa, para manter sua conta protegida.</p>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold mb-2">Acessibilidade e Experiência</h3>
+              <div class="space-y-3">
+                <div class="flex items-center justify-between"><span class="text-sm">Toque e Navegação</span>
+                  <div class="relative"><input type="checkbox" class="absolute block w-5 h-5 rounded-full bg-white border-2 appearance-none cursor-pointer toggle-checkbox" checked /><label class="block overflow-hidden h-5 rounded-full bg-gray-300 cursor-pointer w-10 toggle-label"></label></div>
+                </div>
+                <div class="flex items-center justify-between"><span class="text-sm">Áudio e Som Ambiente</span>
+                  <div class="relative"><input type="checkbox" class="absolute block w-5 h-5 rounded-full bg-white border-2 appearance-none cursor-pointer toggle-checkbox" /><label class="block overflow-hidden h-5 rounded-full bg-gray-300 cursor-pointer w-10 toggle-label"></label></div>
+                </div>
+              </div>
+              <div class="mt-4 p-3 bg-[#c8eeea] rounded-lg text-xs text-gray-700 space-y-1">
+                <h4 class="font-bold">Por que coletamos?</h4>
+                <p><strong>Toque e Navegação:</strong> Melhora a resposta do app aos seus gestos.</p>
+                <p><strong>Áudio e Som Ambiente:</strong> Ajusta efeitos sonoros com base no volume das atividades educativas.</p>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold mb-2">Segurança e Proteção</h3>
+              <div class="flex items-center justify-between"><span class="text-sm">Coleta de logs técnicos</span>
+                <div class="relative"><input type="checkbox" class="absolute block w-5 h-5 rounded-full bg-white border-2 appearance-none cursor-pointer toggle-checkbox" checked /><label class="block overflow-hidden h-5 rounded-full bg-gray-300 cursor-pointer w-10 toggle-label"></label></div>
+              </div>
+              <div class="mt-4 p-3 bg-[#c8eeea] rounded-lg text-xs text-gray-700">
+                <h4 class="font-bold">Por que coletamos?</h4>
+                <p><strong>Coleta de logs técnicos:</strong> Ajuda a equipe técnica a corrigir erros rapidamente.</p>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold mb-2">Jogos e Desempenho</h3>
+              <div class="space-y-3">
+                <div class="flex items-center justify-between"><span class="text-sm">Pontuações em jogos</span>
+                  <div class="relative"><input type="checkbox" class="absolute block w-5 h-5 rounded-full bg-white border-2 appearance-none cursor-pointer toggle-checkbox" /><label class="block overflow-hidden h-5 rounded-full bg-gray-300 cursor-pointer w-10 toggle-label"></label></div>
+                </div>
+                <div class="flex items-center justify-between"><span class="text-sm">Preferências de jogos favoritos</span>
+                  <div class="relative"><input type="checkbox" class="absolute block w-5 h-5 rounded-full bg-white border-2 appearance-none cursor-pointer toggle-checkbox" /><label class="block overflow-hidden h-5 rounded-full bg-gray-300 cursor-pointer w-10 toggle-label"></label></div>
+                </div>
+                <div class="flex items-center justify-between"><span class="text-sm">Dados de desempenho por nível</span>
+                  <div class="relative"><input type="checkbox" class="absolute block w-5 h-5 rounded-full bg-white border-2 appearance-none cursor-pointer toggle-checkbox" /><label class="block overflow-hidden h-5 rounded-full bg-gray-300 cursor-pointer w-10 toggle-label"></label></div>
+                </div>
+              </div>
+              <div class="mt-4 p-3 bg-[#c8eeea] rounded-lg text-xs text-gray-700 space-y-1">
+                <h4 class="font-bold">Por que coletamos?</h4>
+                <p><strong>Pontuações em jogos:</strong> Registra conquistas e ranking educativo.</p>
+                <p><strong>Preferências de jogos favoritos:</strong> Usa seus favoritos para sugerir novos jogos parecidos.</p>
+                <p><strong>Dados de desempenho por nível:</strong> Adapta as matemáticas pra adaptar a dificuldade automaticamente.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Rodapé -->
+      <footer class="bg-white border-t border-gray-200 p-2 flex justify-around items-center w-full flex-shrink-0">
+        <a href="#" class="flex flex-col items-center text-[#52c5ba] w-1/3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg><span class="text-xs font-medium">Home</span></a>
+        <a href="#" class="flex flex-col items-center text-gray-500 w-1/3 hover:text-[#52c5ba]"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg><span class="text-xs">Procurar</span></a>
+        <a href="#" class="flex flex-col items-center text-gray-500 w-1/3 hover:text-[#52c5ba]"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg><span class="text-xs">Todos os Jogos</span></a>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // Lógica para navegação entre telas
+    const settingsScreen = document.getElementById('settings-screen');
+    const sharingScreen = document.getElementById('sharing-screen');
+
+    const sharingControlButton = document.getElementById('sharing-control-button');
+    const backButton = document.getElementById('back-button');
+
+    // Função para ir para a tela de compartilhamento
+    sharingControlButton.addEventListener('click', () => {
+      settingsScreen.style.display = 'none';
+      sharingScreen.style.display = 'flex';
+    });
+
+    // Função para voltar para a tela de configurações
+    backButton.addEventListener('click', () => {
+      sharingScreen.style.display = 'none';
+      settingsScreen.style.display = 'flex';
+    });
+  </script>
+
+</body>
+
+</html>
